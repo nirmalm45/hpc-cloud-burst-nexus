@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPC Cloud Burst Dynamics</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import Chart.js for real-time analytics graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="space-background"></div>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Node Hover Tooltip -->
+    <div id="nodeTooltip" class="tooltip hidden"></div>
+
+    <div class="dashboard">
+        <header class="glass-header">
+            <div class="logo-section">
+                <h1>HPC <span class="accent">CloudBurst</span> Nexus</h1>
+                <div class="status-indicator">
+                    <span class="dot on-prem"></span> On-Prem Active
+                    <span class="dot cloud"></span> Cloud Standby
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="toggle-group">
+                    <label for="themeToggle">Light Mode</label>
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <label for="burstToggle">Auto-Scale</label>
+                    <label class="switch">
+                        <input type="checkbox" id="burstToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="notification-wrapper">
+                    <button class="icon-btn" id="bellBtn">🔔 <span class="badge" id="notifBadge">0</span></button>
+                    <div class="dropdown-menu hidden" id="notifDropdown">
+                        <h4>Notifications</h4>
+                        <ul id="notifList">
+                            <li>System Initialized</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <span class="role-badge">Admin</span>
+                    <button class="icon-btn" id="profileBtn">👤</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Controls & Analytics -->
+            <div class="column">
+                <section class="panel glass-panel control-panel">
+                    <h2>Job Control</h2>
+                    <div class="job-submitter" id="drop-zone">
+                        <p>Drag & Drop Jobs Here</p>
+                        <button id="submitJobBtn" class="neon-button">Simulate Heavy Load</button>
+                    </div>
+                    
+                    <div class="metrics">
+                        <div class="metric-card">
+                            <h3>On-Premise Load</h3>
+                            <div class="value" id="onPremLoad">0%</div>
+                            <div class="progress-bar">
+                                <div class="fill on-prem-fill" id="onPremBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="threshold-control">
+                            <label for="thresholdSlider">Burst Threshold: <span id="thresholdValue">70</span>%</label>
+                            <input type="range" id="thresholdSlider" min="20" max="100" value="70">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel glass-panel analytics-panel">
+                    <h2>Real-Time Analytics</h2>
+                    <div class="chart-container">
+                        <canvas id="usageChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Middle Column: Visualizer -->
+            <div class="column visualizer-col">
+                <section class="panel glass-panel visualization-panel">
+                    <h2>Orbital Cluster Visualizer</h2>
+                    <div class="orbital-canvas" id="orbitalCanvas">
+                        <!-- Central On-Premise Core -->
+                        <div class="core on-prem-core" id="onPremCore">
+                            <div class="core-glow"></div>
+                            <span class="label">Mainframe</span>
+                        </div>
+
+                        <!-- Cloud Core (Appears when bursting) -->
+                        <div class="core cloud-core hidden" id="cloudCore">
+                            <div class="core-glow-cloud"></div>
+                            <span class="label">Cloud Nexus</span>
+                        </div>
+
+                        <!-- Orbital Paths -->
+                        <div class="orbit path-1"></div>
+                        <div class="orbit path-2"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Tables and Logs -->
+            <div class="column details-col">
+                <section class="panel glass-panel table-panel">
+                    <h2>Active Job Queue</h2>
+                    <div class="table-container">
+                        <table id="jobTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Loc</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel glass-panel logs-panel">
+                    <h2>System Logs</h2>
+                    <div class="terminal" id="logsTerminal">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
